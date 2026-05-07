@@ -1,0 +1,67 @@
+﻿<Page x:Class="Qvetok.PageAddProduct"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Qvetok"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PageAddProduct">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="120"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Название товара -->
+        <TextBlock Text="Название:" Grid.Row="0" Grid.Column="0"
+VerticalAlignment="Center" Margin="0,10,10,10"/>
+        <TextBox x:Name="TnazTextBox" Grid.Row="0" Grid.Column="1" Margin="0,10,0,10"/>
+
+        <!-- Вид (IDC) -->
+        <TextBlock Text="Вид:" Grid.Row="1" Grid.Column="0"
+VerticalAlignment="Center" Margin="0,10,10,10"/>
+        <ComboBox x:Name="CategoryComboBox" Grid.Row="1" Grid.Column="1" Margin="0,10,0,10"
+DisplayMemberPath="Vnaz" SelectedValuePath="IDV"/>
+
+      
+
+        <!-- Путь к изображению -->
+        <TextBlock Text="Путь к изображению:" Grid.Row="6" Grid.Column="0"
+VerticalAlignment="Center" Margin="0,10,10,10"/>
+        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <TextBox x:Name="ImagePathTextBox" Width="350" VerticalAlignment="Center"/>
+            <Button Content="..." Click="BrowseImage_Click" Width="30" Padding="5,2" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <!-- Цена -->
+        <TextBlock Text="Цена:" Grid.Row="7" Grid.Column="0"
+VerticalAlignment="Center" Margin="0,10,10,10"/>
+        <TextBox x:Name="QenaTextBox" Grid.Row="7" Grid.Column="1" Margin="0,10,0,10"/>
+
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="9" Grid.Column="1" Orientation="Horizontal"
+HorizontalAlignment="Right" Margin="0,20,0,10">
+            <Button Content="Добавить товар" Click="AddTovar_Click"
+Width="120" Height="35" Margin="0,0,10,0" Padding="15,5"/>
+            <Button Content="Назад" Click="N_Click"
+Width="100" Height="35" Padding="15,5"/>
+        </StackPanel>
+    </Grid>
+</Page>
