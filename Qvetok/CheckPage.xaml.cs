@@ -17,7 +17,7 @@ namespace Qvetok
 
         public CheckPage(int orderId)
         {
-            InitializeComponent();
+            InitializeComponent(); 
             this.orderId = orderId;
 
             try
