@@ -374,7 +374,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="QvetEntities2" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="QvetEntities4" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Cart" EntityType="Self.Cart" />
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
           <EntitySet Name="Orders" EntityType="Self.Orders" />
@@ -417,7 +417,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище QvetModelContainer" CdmEntityContainer="QvetEntities2">
+        <EntityContainerMapping StorageEntityContainer="Хранилище QvetModelContainer" CdmEntityContainer="QvetEntities4">
           <EntitySetMapping Name="Cart">
             <EntityTypeMapping TypeName="QvetModel.Cart">
               <MappingFragment StoreEntitySet="Cart">

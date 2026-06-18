@@ -25,18 +25,17 @@ namespace Qvetok
     {
         public PageA()
         {
-
             InitializeComponent();
             listProducts.ItemsSource = AppConect.model0db.Tovars.ToList();
             Fill();
-            // Проверяем роль пользователя
-            // Меняем кнопку в зависимости от роли
+
+
         }
 
 
         public void Fill()
         {
-            ComboFilter.SelectedIndex = 0;
+           
            
 
             var Vids = AppConect.model0db.Vid;
@@ -45,11 +44,11 @@ namespace Qvetok
             {
                 ComboFilter.Items.Add(item.Vnaz);
             }
-           
+            ComboFilter.SelectedIndex = 0;
 
 
         }
-
+            
         private T FindVisualChild<T>(DependencyObject obj) where T : DependencyObject
         {
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
@@ -265,7 +264,7 @@ namespace Qvetok
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            AppData.AppFreyn.frameMain.Navigate(new Registr2());
+            AppData.AppFreyn.frameMain.Navigate(new Registr1());
         }
     }
 }

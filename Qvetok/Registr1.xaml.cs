@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace Qvetok
 {
     /// <summary>
-    /// Логика взаимодействия для Registr1.xaml
+
     /// </summary>
     public partial class Registr1 : Page
     {

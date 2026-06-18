@@ -43,7 +43,7 @@ namespace Qvetok
                       t => t.IDT,
                       (z, t) => new CartItem
                       {
-                          IDZ = z.IDZ,     // ID записи для удаления
+                          IDZ = z.IDC,     // ID записи для удаления
                           IDT = t.IDT,
                           Name = t.Tnaz,
                           Price = (decimal)t.Qena,
@@ -116,8 +116,8 @@ namespace Qvetok
                 _cartItems.Clear();
                 UpdateTotalPrice();
 
-                var checkPage = new CheckPage(orderId);
-                NavigationService.Navigate(checkPage);
+               // var checkPage = new CheckPage(orderId);
+               // NavigationService.Navigate(checkPage);
             }
             catch (Exception ex)
             {

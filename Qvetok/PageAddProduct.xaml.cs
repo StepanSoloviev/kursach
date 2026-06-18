@@ -25,6 +25,8 @@ namespace Qvetok
     {
         private string connectionString = "Data Source=(localdb)\\mssqllocaldb;Initial Catalog=M;Integrated Security=True;";
 
+       
+
         public PageAddProduct()
         {
             InitializeComponent();
@@ -41,15 +43,25 @@ namespace Qvetok
                     conn.Open();
 
                     // --- 1. Загрузка Типов (для IDV) ---
-                    DataTable dtVid = new DataTable();
+
+                    // --- 2. Загрузка Категорий (для IDC) ---
+                    DataTable dtCat = new DataTable();
                     using (SqlCommand cmd = new SqlCommand("SELECT IDV, Vnaz FROM Vid", conn))
                     using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                     {
-                        adapter.Fill(dtVid);
+                        adapter.Fill(dtCat);
                     }
-                    CategoryComboBox.ItemsSource = dtVid.DefaultView;
+                    CategoryComboBox.ItemsSource = dtCat.DefaultView;
                     CategoryComboBox.DisplayMemberPath = "Vnaz";
                     CategoryComboBox.SelectedValuePath = "IDV";
+
+                    // --- 3. Загрузка Производителей (для IDM) ---
+                    DataTable dtProizv = new DataTable();
+                    using (SqlCommand cmd = new SqlCommand("SELECT IDM, Mnaz FROM Material", conn))
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dtProizv);
+                    }
 
                 }
             }
@@ -62,11 +74,46 @@ namespace Qvetok
 
         private void BrowseImage_Click(object sender, RoutedEventArgs e)
         {
+
             OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "Image files (*.jpg, *.jpeg, *.jpe, *.jfif, *.png) | *.jpg; *.jpeg; *.jpe; *.jfif; *.png";
+            openFileDialog.Filter = "Image files (*.jpg, *.jpeg, *.png) | *.jpg; *.jpeg; *.png";
+            openFileDialog.Title = "Выберите изображение товара";
+
             if (openFileDialog.ShowDialog() == true)
             {
                 ImagePathTextBox.Text = openFileDialog.FileName;
+                LoadImagePreview(openFileDialog.FileName);
+            }
+
+        }
+        private void LoadImagePreview(string imagePath)
+        {
+           
+
+            try
+            {
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(imagePath);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                bitmap.EndInit();
+                bitmap.Freeze(); // Для потокобезопасности
+
+                ImagePreview.Source = bitmap;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при загрузки изображения: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ImagePreview.Source = null;
+            }
+        }
+        private void ImagePathTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            // Автоматический предпросмотр при изменении пути
+            if (!string.IsNullOrEmpty(ImagePathTextBox.Text))
+            {
+                LoadImagePreview(ImagePathTextBox.Text);
             }
         }
 
@@ -74,42 +121,89 @@ namespace Qvetok
         {
             try
             {
-                // Проверка на заполненность обязательных полей и выбор в ComboBox-ах
-                if (string.IsNullOrWhiteSpace(TnazTextBox.Text) ||
-                    CategoryComboBox.SelectedValue == null )
-                 
+                // Проверка на заполненность обязательных полей
+                if (string.IsNullOrWhiteSpace(TnazTextBox.Text))
                 {
-                    MessageBox.Show("Пожалуйста, заполните все обязательные поля.");
+                    MessageBox.Show("Пожалуйста, введите название товара.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (CategoryComboBox.SelectedValue == null)
+                {
+                    MessageBox.Show("Пожалуйста, выберите Вид.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+               
+
+                if (string.IsNullOrWhiteSpace(QenaTextBox.Text))
+                {
+                    MessageBox.Show("Пожалуйста, введите Цена.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Проверка цены
+                decimal price;
+                if (!decimal.TryParse(QenaTextBox.Text, out price))
+                {
+                    MessageBox.Show("Цена должна быть числовым значением.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Проверка кода товара
+                if (string.IsNullOrWhiteSpace(KTextBox.Text))
+                {
+                    MessageBox.Show("Пожалуйста, введите Код товара.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string query = @"INSERT INTO [M].[dbo].[Tovars] 
-                                     ([Tnaz], [IDM], [IDV], [IDF], [IDX], [Image], [Qena], [IDC],[IDT]) 
-                                     VALUES 
-                                     (@Tnaz, @IDM, @IDV, @IDF, @IDX, @Image, @Qena, @IDC,@IDT)";
+
+                    string query = @"INSERT INTO [Tovars] 
+                             ([Tnaz], [IDM], [IDV], [IDF], [IDX], [Image1], [Qena], [IDC], [IDT]) 
+                             VALUES 
+                             (@Tnaz, @IDM, @IDV, @IDF, @IDX, @Image1, @Qena, @IDC, @IDT)";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Tnaz", TnazTextBox.Text);
+                   
+                        command.Parameters.AddWithValue("@IDV", CategoryComboBox.SelectedValue);
+                    
+                        command.Parameters.AddWithValue("@Image1", ImagePathTextBox.Text ?? "");
+                        command.Parameters.AddWithValue("@Qena", price);
                       
-                        command.Parameters.AddWithValue("@Image", ImagePathTextBox.Text);
-                        command.Parameters.AddWithValue("@Qena", QenaTextBox.Text);
-                        command.Parameters.AddWithValue("@IDC", CategoryComboBox.SelectedValue);
-                      
+                        command.Parameters.AddWithValue("@IDT", KTextBox.Text);
 
-                        command.ExecuteNonQuery();
+                        int rowsInserted = command.ExecuteNonQuery();
+
+                        if (rowsInserted > 0)
+                        {
+                            MessageBox.Show("Товар успешно добавлен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                            ClearFields();
+                        }
                     }
                 }
-                MessageBox.Show("Товар успешно добавлен!");
-                ClearFields();
+            }
+            catch (SqlException ex)
+            {
+                // Обрабатываем ALL SQL ошибки включая превышение размера параметра
+                string errorMessage = ex.Message;
 
+                if (errorMessage.Contains("anski") || errorMessage.Contains("overflow") || errorMessage.Contains("длина"))
+                {
+                    MessageBox.Show("Ошибка: Размер поля слишком большой. Уменьшите длину текста в полях.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                else
+                {
+                    MessageBox.Show("Ошибка SQL: " + ex.Message + "\n\nВероятно, таблица Tovars не существует или колонки не совпадают.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка при добавлении товара: " + ex.Message);
+                MessageBox.Show("Ошибка при добавлении товара: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -121,15 +215,25 @@ namespace Qvetok
            
             ImagePathTextBox.Clear();
             QenaTextBox.Clear();
-           
+            KTextBox.Clear();
         }
 
         private void N_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService.CanGoBack)
-            {
-                NavigationService.GoBack();
-            }
+            AppData.AppFreyn.frameMain.Navigate(new PageA());
         }
+
+        private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void TypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+
     }
 }
+

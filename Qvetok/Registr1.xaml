@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Registr1" Height="450" Width="800">
     <Grid>
-        <Button Content="Button" HorizontalAlignment="Left" Margin="370,353,0,0" VerticalAlignment="Top" Click="Button_Click"/>
+        <Button Content="вход" HorizontalAlignment="Left" Margin="370,353,0,0" VerticalAlignment="Top" Click="Button_Click"/>
         <TextBlock HorizontalAlignment="Left" Margin="292,69,0,0" TextWrapping="Wrap" Text="Введите ФИО" VerticalAlignment="Top"/>
         <TextBlock HorizontalAlignment="Left" Margin="317,116,0,0" TextWrapping="Wrap" Text="Введите логин" VerticalAlignment="Top"/>
         <TextBlock HorizontalAlignment="Left" Margin="292,163,0,0" TextWrapping="Wrap" Text="Введите пароль" VerticalAlignment="Top"/>
