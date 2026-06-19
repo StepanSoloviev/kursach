@@ -1,8 +1,7 @@
-﻿
-using QRCoder;
+﻿using QRCoder;
 using System;
 using System.Data.SqlClient;
-
+using System.Drawing.Imaging;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,37 +9,36 @@ using System.Windows.Media.Imaging;
 
 namespace Qvetok
 {
+    /// <summary>
+    /// Логика взаимодействия для CheckPage.xaml
+    /// </summary>
     public partial class CheckPage : Page
     {
-        private int orderId;
-        private string connectionString = "Server=(localdb)\\mssqllocaldb;Database=Qvet;Trusted_Connection=true;";
+        
+            private int orderId;
 
         public CheckPage(int orderId)
         {
-            InitializeComponent(); 
+            InitializeComponent();
             this.orderId = orderId;
 
-            try
-            {
-                LoadOrderInfo();
-                GenerateQrCode();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при загрузке чека: {ex.Message}");
-            }
+            LoadOrderInfo();
+            GenerateQrCode();
         }
 
         private void LoadOrderInfo()
         {
-            using (var conn = new SqlConnection(connectionString))
+            string connStr = "Server=(localdb)\\mssqllocaldb ;Database=Qvet;Trusted_Connection=true;"; // твоя строка
+
+            using (var conn = new SqlConnection(connStr))
             {
                 conn.Open();
 
+                // Загрузка заголовка заказа
                 using (var cmd = new SqlCommand(
                     @"SELECT Id, OrderDate, TotalPrice
-              FROM Orders
-              WHERE Id = @OrderId",
+                      FROM Orders
+                      WHERE Id = @OrderId",
                     conn))
                 {
                     cmd.Parameters.AddWithValue("@OrderId", orderId);
@@ -57,21 +55,18 @@ namespace Qvetok
                                                  $"Дата: {orderDate:dd.MM.yyyy HH:mm}\n" +
                                                  $"Сумма: {totalPrice:C}";
                         }
-                        else
-                        {
-                            OrderInfoText.Text = "Заказ не найден.";
-                        }
                     }
                 }
             }
         }
-
         private string GetOrderQrText(int orderId)
         {
+            string connStr = "Server=(localdb)\\mssqllocaldb;Database=M;Trusted_Connection=true;";
+
             var sb = new System.Text.StringBuilder();
             sb.AppendLine($"Order {orderId}:");
 
-            using (var conn = new SqlConnection(connectionString))
+            using (var conn = new SqlConnection(connStr))
             {
                 conn.Open();
 
@@ -104,31 +99,26 @@ namespace Qvetok
                         }
                     }
                 }
-
-                return sb.ToString();
             }
-        }
 
-private void GenerateQrCode()
+            return sb.ToString();
+        }
+        private void GenerateQrCode()
         {
+            // Получаем текст с товарами заказа
             string qrText = GetOrderQrText(orderId);
 
-            try
+            using (var qrGenerator = new QRCodeGenerator())
             {
-                using (var qrGenerator = new QRCodeGenerator())
+                var qrCodeData = qrGenerator.CreateQrCode(qrText, QRCodeGenerator.ECCLevel.Q);
+                using (var qrCode = new QRCode(qrCodeData))
                 {
-                    var qrCodeData = qrGenerator.CreateQrCode(qrText, QRCodeGenerator.ECCLevel.Q);
-                    using (var qrCode = new QRCode(qrCodeData))
-                    {
-                        var bitmap = qrCode.GetGraphic(20);
-                        var bitmapImage = BitmapToImageSource(bitmap);
-                        QrCodeImage.Source = bitmapImage;
-                    }
+                    var bitmap = qrCode.GetGraphic(20);
+
+                    // Конвертируем Bitmap в BitmapImage для WPF
+                    var bitmapImage = BitmapToImageSource(bitmap);
+                    QrCodeImage.Source = bitmapImage;
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка генерации QR‑кода: {ex.Message}");
             }
         }
 
@@ -144,6 +134,7 @@ private void GenerateQrCode()
                 bitmapImage.StreamSource = stream;
                 bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
                 bitmapImage.EndInit();
+                bitmapImage.Freeze();
 
                 return bitmapImage;
             }
@@ -151,7 +142,12 @@ private void GenerateQrCode()
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
