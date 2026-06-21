@@ -61,7 +61,8 @@
 
             </ListView.ItemTemplate>
         </ListView>
-        <Button Content="Корзина" HorizontalAlignment="Left" Margin="667,10,0,0" VerticalAlignment="Top" Click="Button_Click_3" Grid.Row="1"/>
+        <Button Content="Корзина" HorizontalAlignment="Left" Margin="673,0,0,0" Click="Button_Click_3" VerticalAlignment="Center" RenderTransformOrigin="0.046,-0.917" />
+        <Button Content="назад" HorizontalAlignment="Left" Margin="567,10,0,0" Grid.Row="1" VerticalAlignment="Top" Click="Button_Click"/>
 
 
 

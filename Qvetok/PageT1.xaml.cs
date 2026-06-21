@@ -29,8 +29,7 @@ namespace Qvetok
             InitializeComponent();
             listProducts.ItemsSource = AppConect.model0db.Tovars.ToList();
             Fill();
-            // Проверяем роль пользователя
-            // Меняем кнопку в зависимости от роли
+       
         }
 
 
@@ -244,6 +243,14 @@ namespace Qvetok
             if (mainWindow != null)
             {
                 AppData.AppFreyn.frameMain.Navigate(new Cart1());
+            }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
             }
         }
     }

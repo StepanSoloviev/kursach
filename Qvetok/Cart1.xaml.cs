@@ -116,8 +116,8 @@ namespace Qvetok
                 _cartItems.Clear();
                 UpdateTotalPrice();
 
-               // var checkPage = new CheckPage(orderId);
-               // NavigationService.Navigate(checkPage);
+               var checkPage = new CheckPage(orderId);
+              NavigationService.Navigate(checkPage);
             }
             catch (Exception ex)
             {
@@ -127,7 +127,7 @@ namespace Qvetok
 
         private int CreateOrderFromCart(int userId)
         {
-            string connStr = "Server=(localdb)\\mssqllocaldb;Database=M;Trusted_Connection=true;";
+            string connStr = "Server=(localdb)\\mssqllocaldb;Database=Qvet1;Trusted_Connection=true;";
 
             using (var conn = new SqlConnection(connStr))
             {
@@ -149,7 +149,7 @@ namespace Qvetok
                         // 2. Перенести товары
                         using (var cmd = new SqlCommand(
                             "INSERT INTO OrderItems (OrderId, TovarId, Count, Price) " +
-                            "SELECT @OrderId, Z.IDT, Z.K, T.Qena FROM Zakaz Z " +
+                            "SELECT @OrderId, Z.IDT, Z.K, T.Qena FROM Cart Z " +
                             "INNER JOIN Tovars T ON Z.IDT = T.IDT WHERE Z.IDP = @UserId;",
                             conn, trans))
                         {
@@ -178,7 +178,7 @@ namespace Qvetok
                         }
 
                         // 4. Очистить корзину
-                        using (var cmd = new SqlCommand("DELETE FROM Zakaz WHERE IDP = @UserId", conn, trans))
+                        using (var cmd = new SqlCommand("DELETE FROM Cart WHERE IDP = @UserId", conn, trans))
                         {
                             cmd.Parameters.AddWithValue("@UserId", userId);
                             cmd.ExecuteNonQuery();
@@ -204,6 +204,9 @@ namespace Qvetok
             }
         }
 
+        private void CartListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
 
+        }
     }
 }

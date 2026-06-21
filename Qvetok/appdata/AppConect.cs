@@ -9,7 +9,7 @@ namespace Qvetok.AppData
 {
     internal class AppConect
     {
-        public static QvetEntities4 model0db;
+        public static Qvet1Entities model0db;
         public static int CurrentUserId { get; set; } = 0;
         public static string CurrentUserRole { get; set; }
         public static bool IsAdmin { get; set; }

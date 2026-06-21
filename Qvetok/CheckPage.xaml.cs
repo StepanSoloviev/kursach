@@ -61,7 +61,7 @@ namespace Qvetok
         }
         private string GetOrderQrText(int orderId)
         {
-            string connStr = "Server=(localdb)\\mssqllocaldb;Database=M;Trusted_Connection=true;";
+            string connStr = "Server=(localdb)\\mssqllocaldb;Database=Qvet1;Trusted_Connection=true;";
 
             var sb = new System.Text.StringBuilder();
             sb.AppendLine($"Order {orderId}:");
@@ -142,7 +142,10 @@ namespace Qvetok
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
-
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)

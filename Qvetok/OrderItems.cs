@@ -15,10 +15,10 @@ namespace Qvetok
     public partial class OrderItems
     {
         public int Id { get; set; }
-        public Nullable<int> OrderId { get; set; }
-        public Nullable<int> TovarId { get; set; }
-        public Nullable<int> Count { get; set; }
-        public Nullable<int> Price { get; set; }
+        public int OrderId { get; set; }
+        public int TovarId { get; set; }
+        public int Count { get; set; }
+        public decimal Price { get; set; }
     
         public virtual Orders Orders { get; set; }
         public virtual Tovars Tovars { get; set; }

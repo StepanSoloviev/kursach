@@ -13,10 +13,10 @@ namespace Qvetok
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class QvetEntities4 : DbContext
+    public partial class Qvet1Entities : DbContext
     {
-        public QvetEntities4()
-            : base("name=QvetEntities4")
+        public Qvet1Entities()
+            : base("name=Qvet1Entities")
         {
         }
     

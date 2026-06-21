@@ -14,7 +14,7 @@
             <ColumnDefinition Width="407*"/>
             <ColumnDefinition Width="394*"/>
         </Grid.ColumnDefinitions>
-        <ListView x:Name="CartListView" Margin="-1,51,1,0" Height="387" VerticalAlignment="Top" Grid.ColumnSpan="2">
+        <ListView x:Name="CartListView" Margin="-1,51,1,0" Height="387" VerticalAlignment="Top" Grid.ColumnSpan="2" SelectionChanged="CartListView_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>

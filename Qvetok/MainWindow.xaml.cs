@@ -24,7 +24,7 @@ namespace Qvetok
         public MainWindow()
         {
             InitializeComponent();
-            AppData.AppConect.model0db = new QvetEntities4();
+            AppData.AppConect.model0db = new Qvet1Entities();
             AppData.AppFreyn.frameMain=FrmMain;
             FrmMain.Navigate(new Autor());
         }

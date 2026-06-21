@@ -166,21 +166,7 @@ namespace Qvetok
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
-            var navService = NavigationService.GetNavigationService(this);
-
-            if (navService != null)
-            {
-                // Создаём экземпляр целевой страницы
-                // Replace 'PageB' на реальное имя вашей второй страницы
-                var nextPage = new PageAddProduct();
-
-                // Если нужно передать данные, используйте свойство Tag или другой способ
-                // Например, если Tag содержит ID товара:
-                // nextPage.DataContext = ((Button)sender).Tag;
-
-                // Выполняем переход
-                navService.Navigate(nextPage);
-            }
+            AppData.AppFreyn.frameMain.Navigate(new PageAddProduct());
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
@@ -264,7 +250,9 @@ namespace Qvetok
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            AppData.AppFreyn.frameMain.Navigate(new Registr1());
+          
         }
+
+        
     }
 }

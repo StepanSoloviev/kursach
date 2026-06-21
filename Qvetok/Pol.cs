@@ -24,7 +24,7 @@ namespace Qvetok
         public int IDP { get; set; }
         public string FIO { get; set; }
         public string Password { get; set; }
-        public string Tel { get; set; }
+        public Nullable<int> Tel { get; set; }
         public string Login { get; set; }
         public Nullable<int> Id { get; set; }
     

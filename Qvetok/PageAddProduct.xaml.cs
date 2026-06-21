@@ -23,7 +23,7 @@ namespace Qvetok
     /// </summary>
     public partial class PageAddProduct : Page
     {
-        private string connectionString = "Data Source=(localdb)\\mssqllocaldb;Initial Catalog=M;Integrated Security=True;";
+        private string connectionString = "Data Source=(localdb)\\mssqllocaldb;Initial Catalog=Qvet1;Integrated Security=True;";
 
        
 
@@ -56,12 +56,7 @@ namespace Qvetok
                     CategoryComboBox.SelectedValuePath = "IDV";
 
                     // --- 3. Загрузка Производителей (для IDM) ---
-                    DataTable dtProizv = new DataTable();
-                    using (SqlCommand cmd = new SqlCommand("SELECT IDM, Mnaz FROM Material", conn))
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
-                    {
-                        adapter.Fill(dtProizv);
-                    }
+                  
 
                 }
             }
@@ -162,9 +157,9 @@ namespace Qvetok
                     connection.Open();
 
                     string query = @"INSERT INTO [Tovars] 
-                             ([Tnaz], [IDM], [IDV], [IDF], [IDX], [Image1], [Qena], [IDC], [IDT]) 
+                             ([Tnaz],  [IDV], [Image], [Qena],  [IDT]) 
                              VALUES 
-                             (@Tnaz, @IDM, @IDV, @IDF, @IDX, @Image1, @Qena, @IDC, @IDT)";
+                             (@Tnaz, @IDV,@Image, @Qena, @IDT)";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -172,7 +167,7 @@ namespace Qvetok
                    
                         command.Parameters.AddWithValue("@IDV", CategoryComboBox.SelectedValue);
                     
-                        command.Parameters.AddWithValue("@Image1", ImagePathTextBox.Text ?? "");
+                        command.Parameters.AddWithValue("@Image", ImagePathTextBox.Text ?? "");
                         command.Parameters.AddWithValue("@Qena", price);
                       
                         command.Parameters.AddWithValue("@IDT", KTextBox.Text);
@@ -220,7 +215,10 @@ namespace Qvetok
 
         private void N_Click(object sender, RoutedEventArgs e)
         {
-            AppData.AppFreyn.frameMain.Navigate(new PageA());
+            if (NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
         }
 
         private void CategoryComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -233,7 +231,15 @@ namespace Qvetok
 
         }
 
+        private void N_Click(object sender, object e)
+        {
 
+        }
+
+        private void AddTovar_Click(object sender, object e)
+        {
+
+        }
     }
 }
 

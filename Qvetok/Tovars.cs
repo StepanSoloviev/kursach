@@ -23,8 +23,9 @@ namespace Qvetok
     
         public int IDT { get; set; }
         public string Tnaz { get; set; }
-        public Nullable<int> Qena { get; set; }
         public Nullable<int> IDV { get; set; }
+        public string Image { get; set; }
+        public Nullable<decimal> Qena { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Cart> Cart { get; set; }

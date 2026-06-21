@@ -74,11 +74,11 @@ namespace Qvetok
                 else
                 {
                     // Если пользователи уже есть, назначаем роль "User".
-                    var userRole = AppData.AppConect.model0db.Roles.FirstOrDefault(r => r.Name == "User");
+                    var userRole = AppData.AppConect.model0db.Roles.FirstOrDefault(r => r.Name == "Users");
 
                     if (userRole == null)
                     {
-                        MessageBox.Show("Критическая ошибка: роль 'User' не найдена в базе данных.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Критическая ошибка: роль 'Users' не найдена в базе данных.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
                     roleIdToAssign = userRole.Id;
@@ -90,7 +90,7 @@ namespace Qvetok
                     Login = txtl.Text,
                     FIO = txtf.Text,
                     Password = txtp.Password,
-                    Tel = txtt.Text,
+                    Tel = int.Parse(txtt.Text),
                     Id = roleIdToAssign // Присваиваем ID нужной роли
                 };
 

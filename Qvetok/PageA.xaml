@@ -8,77 +8,53 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="PageA">
 
-    <Grid>
+    <Grid Margin="0,-22,0,0" Height="Auto" Width="Auto">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" VerticalAlignment="Center">
-            <ComboBox x:Name="ComboFilter" Width="200" Height="26" SelectionChanged="ComboFilter_SelectionChanger" Margin="0,0,10,0"/>
-           
-            <TextBox x:Name="ComboSearch" Width="200" Height="26" TextChanged="ComboSearch_TextChanged" Margin="0,0,10,0" Padding="5"/>
-            
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <ComboBox x:Name="ComboFilter" Width="335" SelectionChanged="ComboFilter_SelectionChanger" Height="26"/>
+            <TextBox x:Name="ComboSearch" TextWrapping="Wrap" Width="238"  Height="26" TextChanged="ComboSearch_TextChanged"/>
         </StackPanel>
+        <ListView x:Name="listProducts" Margin="-1,51,1,15" Height="387" Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="500"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+                            <Border
+                     Width="200"
+                     Height="100"
+                     Margin="3"
+                     ClipToBounds="True"
+                     Grid.Column="0">
+                                <Image Source="{Binding ImagePath1}" Stretch="UniformToFill" />
+                            </Border>
+                            <StackPanel  Grid.Column="1" Orientation="Vertical"
+                           HorizontalAlignment="Left">
+                                <TextBlock  Height="auto" Text="{Binding Tnaz}"/>
+                                <TextBlock  TextWrapping="Wrap" Height="100" Width="100" Margin="0,0,0,10">
+                         <Run Text="Вид: "/>
+                         <Run Text="{Binding Vid.Vnaz}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <Button x:Name="Cart_Button" HorizontalAlignment="Left" Click="Button_Click_2" Width="50" Height="48" VerticalAlignment="Top" Grid.Column="2" Background="#FFFF1A1A" IsEnabled="True" Content="Удалить" Tag="{Binding IDT}"
+/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button Content="Добавить товар" HorizontalAlignment="Left" Margin="637,0,0,25" Click="Button_Click_3" Height="20" VerticalAlignment="Bottom"/>
 
 
-        <Grid Grid.Row="1" Margin="10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <ListView x:Name="listProducts" Grid.Column="0" Margin="0,0,10,0">
-                <ListView.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <VirtualizingStackPanel IsVirtualizing="True" VirtualizationMode="Recycling"/>
-                    </ItemsPanelTemplate>
-                </ListView.ItemsPanel>
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" Margin="5" CornerRadius="5">
-                            <Grid Margin="5">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-
-
-                                <Border Width="150" Height="120" Margin="5" ClipToBounds="True" Grid.Column="0" VerticalAlignment="Top">
-                                    <Image Source="{Binding ImagePath1}" Stretch="UniformToFill"/>
-                                </Border>
-
-
-                                <StackPanel Grid.Column="1" Margin="10,0">
-                                    <TextBlock FontWeight="Bold" FontSize="16" Text="{Binding Tnaz}" Margin="0,0,0,10"/>
-                                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
-                                        <Run Text="Вид: "/><Run Text="{Binding Vid.Vnaz}"/><LineBreak/>
-                                        <Run Text="Цвет: "/><Run Text="{Binding Color.Cnaz}"/><LineBreak/>
-                                        <Run Text="Производство: "/><Run Text="{Binding Proiz.Pnaz}"/><LineBreak/>
-                                        <Run Text="Фирма: "/><Run Text="{Binding Firma.Fnaz}"/>
-                                    </TextBlock>
-                                </StackPanel>
-
-                                <Button x:Name="Cart_Button" Grid.Column="2" Width="60" Height="40" VerticalAlignment="Top" 
-                                        Click="Button_Click_2" Background="#FFFF1A1A" Foreground="White" 
-                                        Content="Удалить" Tag="{Binding IDT}" Margin="5"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-                <Button Content="Button"/>
-            </ListView>
-
-
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Vertical">
-               
-                <Button Content="Добавить товар" Width="120" Height="30" Click="Button_Click_3"/>
-            </StackPanel>
-            <Button Grid.Column="1" Content="Назад" HorizontalAlignment="Center" Margin="0,274,0,0" VerticalAlignment="Top" Click="Button_Click" Height="26" Width="76" RenderTransformOrigin="0.124,0.115"/>
-            <Button Grid.Column="1" Content="Добавит сотрудника" HorizontalAlignment="Left" Margin="10,96,0,0" VerticalAlignment="Top" Click="Button_Click_1"/>
-        </Grid>
 
     </Grid>
 </Page>

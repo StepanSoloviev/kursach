@@ -17,9 +17,9 @@ namespace Qvetok
 
     public static class ShoppingCart
     {
-        public static QvetEntities4 GetNewContext()
+        public static Qvet1Entities GetNewContext()
         {
-            return new QvetEntities4();
+            return new Qvet1Entities();
         }
 
         public static void AddItem(int IDT, int K = 1)

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище QvetModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище Qvet1Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Cart">
           <Key>
             <PropertyRef Name="IDC" />
@@ -19,19 +19,19 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="OrderId" Type="int" />
-          <Property Name="TovarId" Type="int" />
-          <Property Name="Count" Type="int" />
-          <Property Name="Price" Type="int" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="TovarId" Type="int" Nullable="false" />
+          <Property Name="Count" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
         </EntityType>
         <EntityType Name="Orders">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="UserId" Type="int" />
-          <Property Name="OrderDate" Type="datetime" />
-          <Property Name="TotalPrice" Type="int" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="OrderDate" Type="datetime2" Precision="7" />
+          <Property Name="TotalPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
         </EntityType>
         <EntityType Name="Pol">
           <Key>
@@ -40,7 +40,7 @@
           <Property Name="IDP" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="FIO" Type="nvarchar" MaxLength="50" />
           <Property Name="Password" Type="nvarchar" MaxLength="50" />
-          <Property Name="Tel" Type="nvarchar" MaxLength="50" />
+          <Property Name="Tel" Type="int" />
           <Property Name="Login" Type="nvarchar" MaxLength="50" />
           <Property Name="Id" Type="int" />
         </EntityType>
@@ -65,10 +65,11 @@
           <Key>
             <PropertyRef Name="IDT" />
           </Key>
-          <Property Name="IDT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDT" Type="int" Nullable="false" />
           <Property Name="Tnaz" Type="nvarchar" MaxLength="50" />
-          <Property Name="Qena" Type="int" />
           <Property Name="IDV" Type="int" />
+          <Property Name="Image" Type="nvarchar" MaxLength="50" />
+          <Property Name="Qena" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Vid">
           <Key>
@@ -102,7 +103,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItems_Orders">
-          <End Role="Orders" Type="Self.Orders" Multiplicity="0..1" />
+          <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Orders">
@@ -114,7 +115,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItems_Tovars">
-          <End Role="Tovars" Type="Self.Tovars" Multiplicity="0..1" />
+          <End Role="Tovars" Type="Self.Tovars" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Tovars">
@@ -126,7 +127,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Orders_Pol">
-          <End Role="Pol" Type="Self.Pol" Multiplicity="0..1" />
+          <End Role="Pol" Type="Self.Pol" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Pol">
@@ -161,7 +162,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище QvetModelContainer">
+        <EntityContainer Name="Хранилище Qvet1ModelContainer">
           <EntitySet Name="Cart" EntityType="Self.Cart" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" store:Type="Tables" />
@@ -203,7 +204,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="QvetModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="Qvet1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="Cart">
           <Key>
             <PropertyRef Name="IDC" />
@@ -220,10 +221,10 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="OrderId" Type="Int32" />
-          <Property Name="TovarId" Type="Int32" />
-          <Property Name="Count" Type="Int32" />
-          <Property Name="Price" Type="Int32" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="TovarId" Type="Int32" Nullable="false" />
+          <Property Name="Count" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
           <NavigationProperty Name="Orders" Relationship="Self.FK_OrderItems_Orders" FromRole="OrderItems" ToRole="Orders" />
           <NavigationProperty Name="Tovars" Relationship="Self.FK_OrderItems_Tovars" FromRole="OrderItems" ToRole="Tovars" />
         </EntityType>
@@ -232,9 +233,9 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UserId" Type="Int32" />
-          <Property Name="OrderDate" Type="DateTime" Precision="3" />
-          <Property Name="TotalPrice" Type="Int32" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="OrderDate" Type="DateTime" Precision="7" />
+          <Property Name="TotalPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
           <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Orders" FromRole="Orders" ToRole="OrderItems" />
           <NavigationProperty Name="Pol" Relationship="Self.FK_Orders_Pol" FromRole="Orders" ToRole="Pol" />
         </EntityType>
@@ -245,7 +246,7 @@
           <Property Name="IDP" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="FIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Tel" Type="Int32" />
           <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Id" Type="Int32" />
           <NavigationProperty Name="Cart" Relationship="Self.FK_Cart_Pol" FromRole="Pol" ToRole="Cart" />
@@ -274,10 +275,11 @@
           <Key>
             <PropertyRef Name="IDT" />
           </Key>
-          <Property Name="IDT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDT" Type="Int32" Nullable="false" />
           <Property Name="Tnaz" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Qena" Type="Int32" />
           <Property Name="IDV" Type="Int32" />
+          <Property Name="Image" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Qena" Type="Decimal" Precision="18" Scale="2" />
           <NavigationProperty Name="Cart" Relationship="Self.FK_Cart_Tovars" FromRole="Tovars" ToRole="Cart" />
           <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Tovars" FromRole="Tovars" ToRole="OrderItems" />
           <NavigationProperty Name="Vid" Relationship="Self.FK_Tovars_Vid" FromRole="Tovars" ToRole="Vid" />
@@ -315,7 +317,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItems_Orders">
-          <End Role="Orders" Type="Self.Orders" Multiplicity="0..1" />
+          <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Orders">
@@ -327,7 +329,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItems_Tovars">
-          <End Role="Tovars" Type="Self.Tovars" Multiplicity="0..1" />
+          <End Role="Tovars" Type="Self.Tovars" Multiplicity="1" />
           <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Tovars">
@@ -339,7 +341,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Orders_Pol">
-          <End Role="Pol" Type="Self.Pol" Multiplicity="0..1" />
+          <End Role="Pol" Type="Self.Pol" Multiplicity="1" />
           <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Pol">
@@ -374,7 +376,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="QvetEntities4" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="Qvet1Entities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Cart" EntityType="Self.Cart" />
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
           <EntitySet Name="Orders" EntityType="Self.Orders" />
@@ -417,9 +419,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище QvetModelContainer" CdmEntityContainer="QvetEntities4">
+        <EntityContainerMapping StorageEntityContainer="Хранилище Qvet1ModelContainer" CdmEntityContainer="Qvet1Entities">
           <EntitySetMapping Name="Cart">
-            <EntityTypeMapping TypeName="QvetModel.Cart">
+            <EntityTypeMapping TypeName="Qvet1Model.Cart">
               <MappingFragment StoreEntitySet="Cart">
                 <ScalarProperty Name="IDC" ColumnName="IDC" />
                 <ScalarProperty Name="IDT" ColumnName="IDT" />
@@ -429,7 +431,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderItems">
-            <EntityTypeMapping TypeName="QvetModel.OrderItems">
+            <EntityTypeMapping TypeName="Qvet1Model.OrderItems">
               <MappingFragment StoreEntitySet="OrderItems">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="OrderId" ColumnName="OrderId" />
@@ -440,7 +442,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Orders">
-            <EntityTypeMapping TypeName="QvetModel.Orders">
+            <EntityTypeMapping TypeName="Qvet1Model.Orders">
               <MappingFragment StoreEntitySet="Orders">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
@@ -450,7 +452,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Pol">
-            <EntityTypeMapping TypeName="QvetModel.Pol">
+            <EntityTypeMapping TypeName="Qvet1Model.Pol">
               <MappingFragment StoreEntitySet="Pol">
                 <ScalarProperty Name="IDP" ColumnName="IDP" />
                 <ScalarProperty Name="FIO" ColumnName="FIO" />
@@ -462,7 +464,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Roles">
-            <EntityTypeMapping TypeName="QvetModel.Roles">
+            <EntityTypeMapping TypeName="Qvet1Model.Roles">
               <MappingFragment StoreEntitySet="Roles">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -470,7 +472,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="QvetModel.sysdiagrams">
+            <EntityTypeMapping TypeName="Qvet1Model.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -481,17 +483,18 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Tovars">
-            <EntityTypeMapping TypeName="QvetModel.Tovars">
+            <EntityTypeMapping TypeName="Qvet1Model.Tovars">
               <MappingFragment StoreEntitySet="Tovars">
                 <ScalarProperty Name="IDT" ColumnName="IDT" />
                 <ScalarProperty Name="Tnaz" ColumnName="Tnaz" />
-                <ScalarProperty Name="Qena" ColumnName="Qena" />
                 <ScalarProperty Name="IDV" ColumnName="IDV" />
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="Qena" ColumnName="Qena" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Vid">
-            <EntityTypeMapping TypeName="QvetModel.Vid">
+            <EntityTypeMapping TypeName="Qvet1Model.Vid">
               <MappingFragment StoreEntitySet="Vid">
                 <ScalarProperty Name="IDV" ColumnName="IDV" />
                 <ScalarProperty Name="Vnaz" ColumnName="Vnaz" />
